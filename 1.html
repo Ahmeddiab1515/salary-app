@@ -1292,20 +1292,24 @@ function open(){
   resize.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M11 17l6-6M15 17l2-2"/></svg>';
   c.appendChild(resize);
   var resizeStart=null;
+  c.style.maxHeight="none";c.style.overflow="visible";c.style.height="auto";c.style.zoom="1";
   resize.addEventListener("pointerdown",function(e){
     e.preventDefault();e.stopPropagation();
-    var r=c.getBoundingClientRect();
-    resizeStart={x:e.clientX,y:e.clientY,w:r.width,h:r.height};
+    var baseW=c.offsetWidth,baseH=c.scrollHeight;
+    var startScale=parseFloat(c.style.zoom)||1;
+    resizeStart={x:e.clientX,y:e.clientY,w:baseW,h:baseH,scale:startScale};
     if(resize.setPointerCapture)resize.setPointerCapture(e.pointerId);
   });
   resize.addEventListener("pointermove",function(e){
     if(!resizeStart)return;
     e.preventDefault();
-    var maxW=Math.min(420,window.innerWidth-12);
-    var minW=Math.min(260,maxW);
-    var w=Math.max(minW,Math.min(maxW,resizeStart.w+(e.clientX-resizeStart.x)));
-    var hgt=Math.max(320,Math.min(window.innerHeight-24,resizeStart.h-(e.clientY-resizeStart.y)));
-    c.style.width=w+"px";c.style.height=hgt+"px";
+    var delta=((e.clientX-resizeStart.x)-(e.clientY-resizeStart.y))/2;
+    var maxScale=Math.min(1.25,(window.innerWidth-16)/resizeStart.w,(window.innerHeight-24)/resizeStart.h);
+    maxScale=Math.max(.45,maxScale);
+    var scale=Math.max(.45,Math.min(maxScale,resizeStart.scale+delta/resizeStart.w));
+    c.style.zoom=String(scale);
+    c.style.width=resizeStart.w+"px";
+    c.style.height="auto";
   });
   function stopResize(){resizeStart=null}
   resize.addEventListener("pointerup",stopResize);
@@ -1953,7 +1957,7 @@ html,body{touch-action:manipulation}
 </style>
 
 <style id="calculator-corner-resize">
-#clsheet .clc{position:relative;overflow:auto;max-height:calc(100vh - 12px)}
+#clsheet .clc{position:relative;overflow:visible;max-height:none;transform:none;transform-origin:top right}
 #clsheet .clh{padding-right:30px}
 #clsheet .cl-resize-handle{position:absolute;top:5px;right:5px;width:26px;height:26px;min-width:26px;padding:3px!important;border:1px solid var(--bd)!important;border-radius:8px!important;background:var(--bg)!important;color:var(--mut)!important;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:nwse-resize;z-index:3}
 #clsheet .cl-resize-handle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
