@@ -1917,5 +1917,19 @@ applyCurrencyText(document.body);
 })();
 </script>
 
+
+<style id="responsive-sticky-header">
+/* Keep the existing header flush to the screen edge and pinned while scrolling. */
+.bar{
+  position:sticky!important;
+  top:0!important;
+  inset-inline:0;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));
+  z-index:22!important;
+}
+</style>
 </body>
 </html>
