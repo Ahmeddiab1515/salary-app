@@ -438,7 +438,7 @@ var KEY="salary_preview_v1",S={emps:[],rows:[],co:"GCC"},recv="لا",recvAmount=
 // [04] أدوات عامة والتخزين المحلي والتهيئة
 function $(i){return document.getElementById(i)}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.rows)S=d}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){alert("تعذر حفظ البيانات على هذا الجهاز. تأكد من وجود مساحة تخزين متاحة ثم حاول مرة أخرى.");return false}}
 function r2(n){return Math.round(n*100)/100}
 function dedOf(r){return r.rate>0?r2(r.rate*r.abs):r2(r.sal/30*r.abs)}
 function netOf(r){return r2(r.sal-r.adv-dedOf(r))}
@@ -1604,7 +1604,7 @@ function showWorker(name){
  '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0">'+
  stats.map(function(x,i){return '<div style="background:'+(i===4?'#e4f2ee':'#f5f7f7')+';border:1px solid #e1e9e8;border-radius:11px;padding:11px;min-width:0"><div style="font-size:11px;color:#64748b">'+x[0]+'</div><div style="font-size:16px;font-weight:700;color:'+(i===4?'#0f766e':'#24343a')+';margin-top:5px;overflow-wrap:anywhere">'+escQ(x[1])+'</div></div>'}).join("")+
  '</div><button id="qrMakePdf">إنشاء كشف PDF جديد</button><button class="secondary" id="qrHistory">الكشوف السابقة</button><div id="qrHistoryList"></div><h3 style="font-size:15px;margin-top:18px">تفاصيل القيود</h3>';
- rs.forEach(function(r){html+='<div class="qr-row"><b>'+escQ(r.date)+'</b><br>الراتب المحتسب: '+salaryForRow(r)+' درهم | السلفة: '+r.adv+' درهم<br>تاريخ السلفة: '+escQ(r.advDt||"—")+' | الغياب: '+r.abs+' يوم<br>خصم الغياب: '+dedOf(r)+' درهم | الصافي المحتسب: '+netForRow(r)+' درهم<br>الحالة: '+escQ(r.recv==="نعم"?"تم استلام الراتب بعد الخصم":"لم يُستلم")+'</div>'});
+ rs.forEach(function(r){html+='<div class="qr-row"><b>'+escQ(r.date)+'</b><br>الراتب المحتسب: '+salaryForRow(r)+' درهم | السلفة: '+r.adv+' درهم<br>تاريخ السلفة: '+escQ(r.advDt||"—")+' | الغياب: '+r.abs+' يوم<br>خصم الغياب: '+dedOf(r)+' درهم | الصافي المحتسب: '+netForRow(r)+' درهم<br>الحالة: '+escQ(stRec(r))+'</div>'});
  var o=overlay("كشف حساب العامل: "+name,html);
  o.querySelector("#qrMakePdf").onclick=function(){makePdf(name)};
  o.querySelector("#qrHistory").onclick=function(){history(name,o)};
@@ -1616,7 +1616,7 @@ function makePdf(name){
  host.dir=en?"ltr":"rtl";
  host.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;padding:34px;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif";
  var html='<h2 style="color:#0f766e">'+tx("كشف حساب العامل")+'</h2><h3><span data-no-translate="true">'+escQ(name)+'</span></h3><p>'+tx("الشركة")+': <span data-no-translate="true">'+escQ(S.co||"")+'</span> | '+tx("تاريخ إصدار الكشف")+': '+date+'</p><hr><p>'+tx("عدد القيود")+': '+g.count+' | '+tx("الراتب الأساسي")+': '+g.sal+' '+tx("درهم")+' | '+tx("السلف")+': '+g.adv+' '+tx("درهم")+' | '+tx("الغياب")+': '+g.abs+' '+tx("يوم")+' | '+tx("خصم الغياب")+': '+g.ded+' '+tx("درهم")+'</p><h3>'+tx("المجموع بعد الخصم")+': '+g.net+' '+tx("درهم")+'</h3><p>'+tx("المستلم")+': '+g.rec+' '+tx("درهم")+' | '+tx("المتبقي")+': '+g.pend+' '+tx("درهم")+'</p><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="background:#e5eeee"><th style="border:1px solid #aaa;padding:7px">'+tx("التاريخ")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("الراتب")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("السلفة")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("تاريخ السلفة")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("الغياب")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("خصم الغياب")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("الصافي")+'</th><th style="border:1px solid #aaa;padding:7px">'+tx("الحالة")+'</th></tr>';
- rs.forEach(function(r){html+='<tr>'+[r.date,salaryForRow(r),r.adv,r.advDt||"—",r.abs,dedOf(r),netForRow(r),tx(r.recv==="نعم"?"تم الاستلام بعد الخصم":"لم يُستلم")].map(function(v){return '<td style="border:1px solid #aaa;padding:6px;text-align:center">'+escQ(v)+'</td>'}).join("")+'</tr>'});
+ rs.forEach(function(r){html+='<tr>'+[r.date,salaryForRow(r),r.adv,r.advDt||"—",r.abs,dedOf(r),netForRow(r),tx(stRec(r))].map(function(v){return '<td style="border:1px solid #aaa;padding:6px;text-align:center">'+escQ(v)+'</td>'}).join("")+'</tr>'});
  host.innerHTML=html+'</table><p style="margin-top:24px;color:#555;font-size:11px">'+tx("تم إنشاء هذا الكشف من تطبيق كشف الرواتب.")+'</p>';
  document.body.appendChild(host);
  window.html2canvas(host,{scale:2,backgroundColor:"#fff"}).then(function(cv){
