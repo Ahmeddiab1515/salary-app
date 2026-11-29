@@ -202,11 +202,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){
   #splash img{animation:none}
 }
-#shsheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.shcard{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.25)}
-.shcard h2{text-align:center;margin:0 0 6px}
-.shcard button{width:100%;margin-top:10px;padding:14px;font-size:16px}
-.shcard button.cx{background:none;color:var(--mut);border:1.5px solid var(--bd)}
 nav{padding:10px 8px 6px!important}
 nav button{background:none!important;color:var(--mut)!important;font-size:12px;padding:2px 2px 4px!important}
 nav button b{width:44px;height:44px;border-radius:16px;margin:0 auto 3px;display:flex!important;align-items:center;justify-content:center;font-size:0;color:var(--c);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s}
@@ -1246,49 +1241,7 @@ else window.addEventListener("load",appReady,{once:true});
 </script>
 <script>
 (function(){
-var shareMode=false;
-window.outFile=function(name,data){
-  if(!shareMode){saveFile(name,data);return}
-  shareMode=false;
-  var mime=/\.pdf$/.test(name)?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-  function viaSave(){say("xmsg","المشاركة المباشرة غير متاحة هنا، هنحفظ الملف وتقدر تشاركه من قايمة المشاركة في جهازك");saveFile(name,data)}
-  try{
-    var file=new File([data],name,{type:mime});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:name}).then(function(){say("xmsg","لو عايز تحفظه في مجلد الرواتب، اختار «حفظ في الملفات» ثم اختار المجلد","ok")}).catch(function(e){if(e&&e.name==="AbortError")say("xmsg","تم الإلغاء");else viaSave()});
-    }else viaSave();
-  }catch(e){viaSave()}
-};
-function summary(){
-  var en=S.cfg&&S.cfg.lang==="en",gs=fgrp(),t=sums(gs),cur=en?" AED":" درهم",L=[];
-  L.push((en?"Payroll summary":"ملخص الرواتب")+" — "+(S.co||"")+" ("+today()+")");
-  gs.forEach(function(g){L.push("• "+g.name+": "+g.net+cur+" ("+(g.pend?(en?"remaining ":"المتبقي ")+g.pend:(en?"received":"تم الاستلام"))+")")});
-  L.push("");L.push((en?"Total advances: ":"مجموع السلف: ")+t.adv+cur);
-  L.push((en?"Total net salary: ":"مجموع الراتب بعد الخصم: ")+t.net+cur);
-  L.push((en?"Received: ":"المستلم: ")+t.rec+cur);
-  L.push((en?"Remaining (not received): ":"المتبقي (لم يُستلم): ")+t.pend+cur);
-  return L.join("\n");
-}
-function shareText(){
-  var txt=summary();
-  if(navigator.share){navigator.share({text:txt}).catch(function(){})}
-  else{try{window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}catch(e){}
-    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){say("xmsg","تم نسخ الملخص، الصقه في المحادثة","ok")}).catch(function(){})}
-}
-function closeSheet(){var d=document.getElementById("shsheet");if(d)d.parentNode.removeChild(d)}
-function openSheet(){
-  if(noData())return;
-  closeSheet();
-  var d=document.createElement("div");d.id="shsheet";
-  var c=document.createElement("div");c.className="shcard";
-  var h=document.createElement("h2");h.textContent="مشاركة الأرشيف";c.appendChild(h);
-  [["📊 مشاركة ملف الإكسل",function(){shareMode=true;exportXlsx()}],["📄 مشاركة ملف PDF",function(){shareMode=true;exportPdf()}],["💬 مشاركة ملخص نصي (واتساب / ماسنجر)",shareText]].forEach(function(a){
-    var b=document.createElement("button");b.type="button";b.textContent=a[0];b.onclick=function(){closeSheet();a[1]()};c.appendChild(b);
-  });
-  var x=document.createElement("button");x.type="button";x.className="cx";x.textContent="إلغاء";x.onclick=closeSheet;c.appendChild(x);
-  d.appendChild(c);d.onclick=function(e){if(e.target===d)closeSheet()};document.body.appendChild(d);
-}
-var shareButton=document.getElementById("sh");if(shareButton)shareButton.onclick=openSheet;
+window.outFile=function(name,data){saveFile(name,data)};
 })();
 </script>
 <script>
