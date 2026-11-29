@@ -83,3 +83,29 @@ test('currency can be switched repeatedly without changing numeric salary values
   await expect(page.locator('#net')).not.toContainText('¥');
   await expect(page.locator('#net')).toContainText('5,300');
 });
+
+
+test('diagnostic: reports remaining Arabic UI text while English is selected', async ({ page }) => {
+  await openFreshApp(page);
+  await openLanguageSettings(page);
+  await page.locator('#lEn').click();
+  await page.locator('nav button[data-t="3"]').click();
+  const leftovers = await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const found = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || !/[\\u0600-\\u06FF]/.test(node.nodeValue)) continue;
+      if (parent.closest('script,style,option,[data-no-translate],.nm,.emp-name,input,textarea,#empPick,#empList')) continue;
+      if (parent.closest('#splash')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(parent);
+      if (range.getBoundingClientRect().width === 0 || range.getBoundingClientRect().height === 0) continue;
+      found.push(node.nodeValue.trim());
+    }
+    return [...new Set(found)].filter(Boolean);
+  });
+  console.log('ENGLISH_MODE_REMAINING_ARABIC_UI_TEXT:', JSON.stringify(leftovers));
+  expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
