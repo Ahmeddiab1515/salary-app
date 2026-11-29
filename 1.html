@@ -2030,10 +2030,49 @@ html,body{touch-action:manipulation}
 </style>
 
 
-<!-- القسم 20: شكل زر ونافذة باركود فتح التطبيق -->
+<!-- القسم 20: تثبيت أماكن عناصر رأس التطبيق دون تغيير شكلها أو وظائفها -->
 <style id="header-app-qr-style">
-.bar{position:sticky!important}
-#appHeaderQrButton{position:absolute;inset-inline-end:10px;left:auto;right:auto;top:50%;transform:translateY(-50%);width:30px;height:30px;min-width:30px;min-height:30px;padding:5px!important;margin:0!important;border-radius:8px!important;background:rgba(255,255,255,.16)!important;color:inherit!important;display:flex;align-items:center;justify-content:center;z-index:25}
+/* Reserve independent grid columns for the logo, company name, and QR button. */
+.bar{
+  position:sticky!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:8px;
+}
+.bar h1{
+  grid-column:1;
+  justify-self:start;
+  min-width:0;
+  max-width:100%!important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.bar #coTag{
+  grid-column:2;
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  justify-self:center;
+  width:auto;
+  max-width:calc(100vw - 150px)!important;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#appHeaderQrButton{
+  grid-column:3;
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  justify-self:end;
+  width:30px;height:30px;min-width:30px;min-height:30px;
+  padding:5px!important;margin:0!important;border-radius:8px!important;
+  background:rgba(255,255,255,.16)!important;color:inherit!important;
+  display:flex;align-items:center;justify-content:center;z-index:25
+}
 #appHeaderQrButton svg{width:19px;height:19px;fill:currentColor}
 #appHeaderQrOverlay{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px}
 #appHeaderQrOverlay .app-header-qr-panel{width:min( min(100%,340px), 340px);background:#fff;color:#17232a;border-radius:18px;padding:18px;text-align:center;box-shadow:0 14px 45px rgba(0,0,0,.28)}
