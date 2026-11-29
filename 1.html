@@ -2495,5 +2495,46 @@ if(button)button.addEventListener("click",open);
   color:#dc2626!important;
 }
 </style>
+
+<style id="backup-dot-expand-collapse-animation">
+#headerBackupLink{
+  justify-content:flex-start!important;
+  direction:rtl!important;
+}
+#headerBackupLink .backup-delay-dot{
+  display:inline-block!important;
+  width:6px!important;
+  height:6px!important;
+  min-width:6px!important;
+  min-height:6px!important;
+  flex:0 0 6px!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  background:#dc2626!important;
+}
+#headerBackupLink span:not(.backup-delay-dot){
+  width:61px!important;
+  max-width:61px!important;
+  flex:0 0 61px!important;
+  overflow:hidden!important;
+  transform:scaleX(0);
+  transform-origin:right center;
+  opacity:0;
+  animation:backupDotExpandCollapse 7s ease-in-out infinite!important;
+}
+@keyframes backupDotExpandCollapse{
+  0%,16%{transform:scaleX(0);opacity:0}
+  30%,65%{transform:scaleX(1);opacity:1}
+  82%,100%{transform:scaleX(0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #headerBackupLink span:not(.backup-delay-dot){
+    animation:none!important;
+    transform:none!important;
+    opacity:1!important;
+  }
+}
+</style>
+
 </body>
 </html>
