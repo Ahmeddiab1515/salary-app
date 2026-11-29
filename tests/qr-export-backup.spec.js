@@ -79,13 +79,19 @@ test('Excel archive export previews both worksheets and downloads an XLSX file',
 });
 
 test('archive PDF export opens a PDF preview in a new window', async ({ page }) => {
+  test.setTimeout(90000);
   await openFreshApp(page);
   await addPayroll(page);
   await page.locator('nav button[data-t="1"]').click();
+
   const popupPromise = page.waitForEvent('popup');
   await page.locator('#pd').click();
   const popup = await popupPromise;
-  await expect.poll(() => popup.url(), { timeout: 30000 }).toMatch(/^blob:/);
+
+  // exportPdf opens about:blank immediately, then renders the PDF asynchronously.
+  // Wait for the app's completion message before checking the final blob URL.
+  await expect(page.locator('#xmsg')).toContainText('تم تجهيز معاينة PDF', { timeout: 60000 });
+  await expect.poll(() => popup.url(), { timeout: 15000 }).toMatch(/^blob:/);
 });
 
 test('manual backup produces a JSON file containing app state and PDF records', async ({ page }) => {
