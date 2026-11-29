@@ -2306,5 +2306,109 @@ if(button)button.addEventListener("click",open);
 })();
 </script>
 
+
+<!-- القسم 21: تنبيه النسخة الاحتياطية بعد خمس دقائق من مغادرة التطبيق -->
+<style id="backup-delay-notice-style">
+#backupDelayNotice{display:none;align-items:center;justify-content:flex-start;gap:6px;padding:4px 16px 7px;font-size:11px;line-height:1.4;color:#b91c1c;background:var(--card);border-bottom:1px solid var(--bd)}
+#backupDelayNotice.is-visible{display:flex}
+.backup-delay-dot{display:inline-block;width:7px;height:7px;min-width:7px;border-radius:50%;background:#dc2626;vertical-align:middle}
+#backupCard h2.backup-delay-title{cursor:pointer}
+#backupCard h2 .backup-delay-dot{margin-inline-start:7px}
+</style>
+<script id="backup-delay-notice-script">
+(function(){
+ "use strict";
+ var PENDING="salary_backup_notice_pending_v2";
+ var EXIT_AT="salary_backup_notice_exit_at_v2";
+ var BACKUP_READY="salary_backup_notice_backup_ready_v2";
+ var DELAY=5*60*1000, timer=null, banner=null, title=null, badgeSet=false;
+ function get(key){try{return localStorage.getItem(key)}catch(e){return null}}
+ function put(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+ function remove(key){try{localStorage.removeItem(key)}catch(e){}}
+ function pending(){return get(PENDING)==="1"}
+ function setBadge(){try{if(navigator.setAppBadge){navigator.setAppBadge();badgeSet=true}}catch(e){}}
+ function clearBadge(){try{if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}badgeSet=false}
+ function clearNotice(){
+  if(get(BACKUP_READY)!=="1")return;
+  remove(PENDING);remove(EXIT_AT);remove(BACKUP_READY);
+  if(timer){clearTimeout(timer);timer=null}
+  if(banner)banner.classList.remove("is-visible");
+  if(title){var dot=title.querySelector(".backup-delay-dot");if(dot)dot.remove()}
+  clearBadge();
+ }
+ function ensureBanner(){
+  if(banner)return banner;
+  var bar=document.querySelector(".bar");
+  if(!bar)return null;
+  banner=document.createElement("div");
+  banner.id="backupDelayNotice";
+  banner.setAttribute("role","status");
+  banner.innerHTML='<span class="backup-delay-dot" aria-hidden="true"></span><span>عمل نسخة احتياطية</span>';
+  bar.insertAdjacentElement("afterend",banner);
+  return banner;
+ }
+ function showNotice(){
+  if(!pending())return;
+  var el=ensureBanner();if(el)el.classList.add("is-visible");
+  if(title&&!title.querySelector(".backup-delay-dot")){
+   var dot=document.createElement("span");dot.className="backup-delay-dot";dot.setAttribute("aria-label","مطلوب عمل نسخة احتياطية");title.appendChild(dot);
+  }
+  setBadge();
+ }
+ function checkDelay(){
+  if(!pending())return;
+  var exited=Number(get(EXIT_AT)||0);
+  if(!exited)return;
+  var remaining=DELAY-(Date.now()-exited);
+  if(remaining<=0){showNotice();return}
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(function(){timer=null;showNotice()},remaining);
+ }
+ function recordExit(){
+  if(!pending())return;
+  put(EXIT_AT,String(Date.now()));
+ }
+ function attachSettings(){
+  var h= document.querySelector("#backupCard h2");
+  if(!h||h===title)return;
+  title=h;title.classList.add("backup-delay-title");
+  title.setAttribute("title","اضغط لإخفاء تنبيه النسخة الاحتياطية");
+  title.addEventListener("click",clearNotice);
+  if(pending())checkDelay();
+ }
+ function watchRows(){
+  if(typeof window.save!=="function"||window.save.__backupDelayWrapped)return;
+  var originalSave=window.save;
+  function wrappedSave(){
+   var before="";
+   try{var old=JSON.parse(localStorage.getItem("salary_preview_v1")||"{}");before=JSON.stringify(old.rows||[])}catch(e){}
+   var result=originalSave.apply(this,arguments);
+   if(result){
+    var after="";
+    try{after=JSON.stringify(window.S&&Array.isArray(window.S.rows)?window.S.rows:[])}catch(e){}
+    if(after!==before){put(PENDING,"1");remove(EXIT_AT);if(banner)banner.classList.remove("is-visible");if(title){var d=title.querySelector(".backup-delay-dot");if(d)d.remove()}clearBadge()}
+   }
+   return result;
+  }
+  wrappedSave.__backupDelayWrapped=true;
+  window.save=wrappedSave;
+ }
+ function init(){
+  watchRows();ensureBanner();attachSettings();checkDelay();
+  var backupMsg=document.getElementById("backupMsg");
+  if(backupMsg){var backupObserver=new MutationObserver(function(){var msg=backupMsg.textContent||"";if(msg.indexOf("تم فتح قائمة المشاركة")!==-1||msg.indexOf("تم تجهيز ملف النسخة الاحتياطية")!==-1)put(BACKUP_READY,"1")});backupObserver.observe(backupMsg,{childList:true,subtree:true,characterData:true})}
+  document.addEventListener("visibilitychange",function(){
+   if(document.visibilityState==="hidden")recordExit();
+   else {attachSettings();checkDelay()}
+  });
+  window.addEventListener("pagehide",recordExit);
+  window.addEventListener("pageshow",function(){attachSettings();checkDelay()});
+  var observer=new MutationObserver(function(){attachSettings()});
+  observer.observe(document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+
 </body>
 </html>
