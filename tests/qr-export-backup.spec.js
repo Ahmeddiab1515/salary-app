@@ -41,7 +41,7 @@ test('QR generation encrypts worker data and produces a PNG download', async ({ 
   await overlay.locator('#qrNewPass').fill('TestPass123');
   await overlay.locator('#qrCreate').click();
   await expect(overlay.locator('#qrProtectedResult')).toBeVisible({ timeout: 30000 });
-  await expect(overlay.locator('#qrCanvas canvas, #qrCanvas img').first()).toBeVisible();
+  await expect(overlay.locator('#qrCanvas img')).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
   await overlay.locator('#qrPng').click();
   const download = await downloadPromise;
@@ -78,21 +78,14 @@ test('Excel archive export previews both worksheets and downloads an XLSX file',
   expect(download.suggestedFilename()).toMatch(/\.xlsx$/i);
 });
 
-test('archive PDF export creates a valid PDF download', async ({ page }) => {
+test('archive PDF export opens a PDF preview in a new window', async ({ page }) => {
   await openFreshApp(page);
   await addPayroll(page);
   await page.locator('nav button[data-t="1"]').click();
-  const popupPromise = page.waitForEvent('popup').catch(() => null);
-  const downloadPromise = page.waitForEvent('download', { timeout: 30000 }).catch(() => null);
+  const popupPromise = page.waitForEvent('popup');
   await page.locator('#pd').click();
   const popup = await popupPromise;
-  const download = await downloadPromise;
-  if (popup) {
-    await expect.poll(async () => popup.url()).toMatch(/^blob:|^about:blank/);
-  } else {
-    expect(download, 'PDF should open in a preview or download').not.toBeNull();
-    expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
-  }
+  await expect.poll(() => popup.url(), { timeout: 30000 }).toMatch(/^blob:/);
 });
 
 test('manual backup produces a JSON file containing app state and PDF records', async ({ page }) => {
