@@ -78,20 +78,28 @@ test('Excel archive export previews both worksheets and downloads an XLSX file',
   expect(download.suggestedFilename()).toMatch(/\.xlsx$/i);
 });
 
-test('archive PDF export opens a PDF preview in a new window', async ({ page }) => {
+test('archive PDF export produces a valid PDF when Chromium handles the blob as a download', async ({ page }) => {
   test.setTimeout(90000);
   await openFreshApp(page);
   await addPayroll(page);
   await page.locator('nav button[data-t="1"]').click();
 
+  // In headless Chromium, navigating a popup to a PDF blob is surfaced as a
+  // download rather than a PDF-viewer navigation. Observe both outcomes.
   const popupPromise = page.waitForEvent('popup');
+  const downloadPromise = page.waitForEvent('download', { timeout: 60000 });
   await page.locator('#pd').click();
-  const popup = await popupPromise;
 
-  // exportPdf opens about:blank immediately, then renders the PDF asynchronously.
-  // Wait for the app's completion message before checking the final blob URL.
+  const [popup, download] = await Promise.all([popupPromise, downloadPromise]);
   await expect(page.locator('#xmsg')).toContainText('تم تجهيز معاينة PDF', { timeout: 60000 });
-  await expect.poll(() => popup.url(), { timeout: 15000 }).toMatch(/^blob:/);
+  expect(popup).toBeTruthy();
+  expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+
+  const stream = await download.createReadStream();
+  expect(stream).toBeTruthy();
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  expect(Buffer.concat(chunks).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
 test('manual backup produces a JSON file containing app state and PDF records', async ({ page }) => {
