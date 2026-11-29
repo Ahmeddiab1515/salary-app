@@ -2320,6 +2320,7 @@ if(button)button.addEventListener("click",open);
  "use strict";
  var PENDING="salary_backup_notice_pending_v2";
  var EXIT_AT="salary_backup_notice_exit_at_v2";
+ var BACKUP_READY="salary_backup_notice_backup_ready_v2";
  var DELAY=5*60*1000, timer=null, banner=null, title=null, badgeSet=false;
  function get(key){try{return localStorage.getItem(key)}catch(e){return null}}
  function put(key,value){try{localStorage.setItem(key,value)}catch(e){}}
@@ -2328,7 +2329,8 @@ if(button)button.addEventListener("click",open);
  function setBadge(){try{if(navigator.setAppBadge){navigator.setAppBadge();badgeSet=true}}catch(e){}}
  function clearBadge(){try{if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}badgeSet=false}
  function clearNotice(){
-  remove(PENDING);remove(EXIT_AT);
+  if(get(BACKUP_READY)!=="1")return;
+  remove(PENDING);remove(EXIT_AT);remove(BACKUP_READY);
   if(timer){clearTimeout(timer);timer=null}
   if(banner)banner.classList.remove("is-visible");
   if(title){var dot=title.querySelector(".backup-delay-dot");if(dot)dot.remove()}
@@ -2393,6 +2395,8 @@ if(button)button.addEventListener("click",open);
  }
  function init(){
   watchRows();ensureBanner();attachSettings();checkDelay();
+  var backupMsg=document.getElementById("backupMsg");
+  if(backupMsg){var backupObserver=new MutationObserver(function(){var msg=backupMsg.textContent||"";if(msg.indexOf("تم فتح قائمة المشاركة")!==-1||msg.indexOf("تم تجهيز ملف النسخة الاحتياطية")!==-1)put(BACKUP_READY,"1")});backupObserver.observe(backupMsg,{childList:true,subtree:true,characterData:true})}
   document.addEventListener("visibilitychange",function(){
    if(document.visibilityState==="hidden")recordExit();
    else {attachSettings();checkDelay()}
