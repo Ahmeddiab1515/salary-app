@@ -2245,8 +2245,12 @@ html,body{touch-action:manipulation}
   align-items:center;
   justify-content:center;
   gap:3px;
-  min-width:0;
+  width:84px;
+  min-width:84px;
   max-width:84px;
+  flex:0 0 84px;
+  box-sizing:border-box;
+  overflow:hidden;
   min-height:22px;
   padding:3px 6px!important;
   margin:0!important;
@@ -2261,9 +2265,28 @@ html,body{touch-action:manipulation}
   text-align:center;
   box-shadow:0 1px 2px rgba(185,28,28,.12);
 }
-#headerBackupLink span:not(.backup-delay-dot){font-size:8px!important;line-height:1.2;white-space:nowrap}
+#headerBackupLink span:not(.backup-delay-dot){
+  display:inline-block;
+  flex:0 0 auto;
+  width:0;
+  max-width:0;
+  overflow:hidden;
+  opacity:0;
+  font-size:8px!important;
+  line-height:1.2;
+  white-space:nowrap;
+  animation:backupHeaderTextCycle 7s ease-in-out infinite;
+}
+@keyframes backupHeaderTextCycle{
+  0%,14%{width:0;max-width:0;opacity:0}
+  24%,64%{width:61px;max-width:61px;opacity:1}
+  78%,100%{width:0;max-width:0;opacity:0}
+}
 #headerBackupLink.is-visible{display:inline-flex}
-#headerBackupLink .backup-delay-dot{width:6px;height:6px;min-width:6px}
+#headerBackupLink .backup-delay-dot{width:6px;height:6px;min-width:6px;flex:0 0 6px}
+@media(prefers-reduced-motion:reduce){
+  #headerBackupLink span:not(.backup-delay-dot){animation:none;width:61px;max-width:61px;opacity:1}
+}
 .bar #coTag{
   grid-column:3;
   position:static!important;
