@@ -1854,7 +1854,7 @@ if(typeof S==="undefined")return;
 S.cfg=S.cfg||{};
 var choices={AED:{symbol:"د.إ",ar:"الدرهم الإماراتي",en:"UAE dirham"},USD:{symbol:"$",ar:"الدولار الأمريكي",en:"US dollar"},EGP:{symbol:"ج.م",ar:"الجنيه المصري",en:"Egyptian pound"},CNY:{symbol:"¥",ar:"اليوان الصيني",en:"Chinese yuan"}};
 function selected(){return choices[S.cfg.currency]||choices.AED}
-function unit(){return selected().symbol}
+function unit(){var code=S.cfg.currency||"AED";if(S.cfg.lang==="en"&&(code==="AED"||code==="EGP"))return code;return selected().symbol}
 window.salaryCurrencySymbol=unit;
 function convertText(value){
  return String(value).replace(/الدرهم الإماراتي|UAE dirham|درهم|AED|د\.إ|ج\.م|\$|¥|الدولار الأمريكي|US dollar|الجنيه المصري|Egyptian pound|اليوان الصيني|Chinese yuan/g,function(){return unit()});
