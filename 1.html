@@ -952,6 +952,26 @@ Object.assign(EN,{
 "التوافق والعمل دون إنترنت":"Compatibility and offline use","يمكن فتح التطبيق على iPhone وAndroid باستخدام متصفح حديث يدعم تقنيات الويب المطلوبة.":"The app can be opened on iPhone and Android using a modern browser that supports the required web technologies.","يمكن استخدام التطبيق دون إنترنت بعد تحميله ونجاح حفظ ملفاته مؤقتًا على الجهاز؛ وقد تحتاج بعض الوظائف إلى اتصال بالإنترنت.":"The app can be used offline after its files have been downloaded and cached successfully on the device; some features may require an internet connection.","ملاحظة: احتفظ بنسخة احتياطية من بياناتك بشكل دوري، خاصة قبل تغيير الجهاز أو مسح بيانات المتصفح. توافق Android مذكور كدعم تقني، ولم يُسجّل اختبار فعلي على جهاز Android حتى الآن.":"Note: Back up your data regularly, especially before changing devices or clearing browser data. Android compatibility is based on technical support; no hands-on Android device test has been recorded yet."
 });
 Object.assign(EN,{"السلف والغياب":"Advances and absence","٦ أحرف على الأقل":"At least 6 characters","27 نوفمبر 2026":"27 November 2026"});
+Object.assign(EN,{
+ "اختار العملة":"Select currency",
+ "تغيير رمز واسم العملة فقط، بدون تحويل أو تغيير أي مبلغ.":"Changes only the currency symbol and name; no amounts are converted or changed.",
+ "لإنشاء نسخة، اضغط الزر واختر Google Drive من قائمة المشاركة. وللاستعادة، نزّل النسخة من Google Drive إلى «الملفات» ثم اخترها هنا. لا يتم رفع أو تنزيل أي ملف دون اختيارك.":"To create a backup, tap the button and choose Google Drive from the share menu. To restore, download the backup from Google Drive to Files, then select it here. No files are uploaded or downloaded without your permission.",
+ "تم فتح قائمة المشاركة. اختر Google Drive لحفظ النسخة، أو «حفظ في الملفات».":"The share menu is open. Choose Google Drive to save the backup, or choose “Save to Files”.",
+ "تم تجهيز ملف النسخة الاحتياطية. اختر Google Drive من قائمة المشاركة، أو احفظه في «الملفات».":"The backup file is ready. Choose Google Drive from the share menu, or save it to Files.",
+ "النسخ اليدوي: اختر Google Drive بعد فتح قائمة المشاركة، أو اختر «حفظ في الملفات».":"Manual backup: choose Google Drive from the share menu, or choose “Save to Files”.",
+ "الراتب الأساسي":"Base salary",
+ "السلف":"Advances",
+ "السلفة":"Advance",
+ "قيد":"Payroll record",
+ "عدد القيود":"Number of records",
+ "المجموع بعد الخصم":"Net pay",
+ "المجموع بعد الخصم (درهم)":"Net pay (AED)",
+ "المجموع بعد خصم السلف والغياب":"Net pay after advances and absence deductions",
+ "المستلم":"Amount received",
+ "المستلم:":"Amount received:",
+ "المتبقي غير المستلم":"Outstanding balance",
+ "المتبقي غير المستلم (درهم)":"Outstanding balance (AED)"
+});
 var PAT=[[/^كشف حساب الموظف · (.+)$/,"Employee statement · $1"],[/^كشف حساب العامل: (.+)$/,"Employee statement: $1"],[/^حماية حساب (.+)$/,"Protect account $1"],[/^مصفّى حسب البحث: (.+)$/,"Filtered by search: $1"],[/^النتائج: (\d+) من (\d+)$/,"Results: $1 of $2"],[/^(\d+) قيد$/,"$1 entries"],[/^تم استلام الراتب — السلف: (.+) — المبلغ: (.+) درهم$/,"Salary received — Advance: $1 — Amount: $2 AED"],[/^لم يتم استلام الراتب — السلف: (.+) — المبلغ المتبقي: (.+) درهم$/,"Salary not received — Advance: $1 — Remaining amount: $2 AED"],[/^تم استلام: (.+) درهم — لم يُستلم \(المتبقي\): (.+) درهم — السلف: (.+)$/,"Received: $1 AED — Not received (remaining): $2 AED — Advance: $3"],[/^(\d+) قيد \| المجموع (.+) \| غير مستلم (.+)$/,"$1 entries | Total $2 | Unreceived $3"],[/^تمت الإضافة على نفس الاسم: (.+) ✓$/,"Added to the existing name: $1 ✓"],[/^(.+) \(خصم الغياب\)$/,"$1 (absence deduction)"],[/^([\d,.-]+) درهم$/,"$1 AED"]];
 function tr(s){
   if(EN[s]!==undefined)return EN[s];
@@ -975,6 +995,30 @@ function toArabic(s){
   return out;
 }
 var EN_AR={};Object.keys(EN).forEach(function(k){EN_AR[EN[k]]=k});
+/* Explicit reverse labels prevent duplicate English values from choosing the wrong Arabic term. */
+Object.assign(EN_AR,{
+ "Data Entry":"إدخال",
+ "Select currency":"اختار العملة",
+ "Changes only the currency symbol and name; no amounts are converted or changed.":"تغيير رمز واسم العملة فقط، بدون تحويل أو تغيير أي مبلغ.",
+ "To create a backup, tap the button and choose Google Drive from the share menu. To restore, download the backup from Google Drive to Files, then select it here. No files are uploaded or downloaded without your permission.":"لإنشاء نسخة، اضغط الزر واختر Google Drive من قائمة المشاركة. وللاستعادة، نزّل النسخة من Google Drive إلى «الملفات» ثم اخترها هنا. لا يتم رفع أو تنزيل أي ملف دون اختيارك.",
+ "The share menu is open. Choose Google Drive to save the backup, or choose “Save to Files”.":"تم فتح قائمة المشاركة. اختر Google Drive لحفظ النسخة، أو «حفظ في الملفات».",
+ "The backup file is ready. Choose Google Drive from the share menu, or save it to Files.":"تم تجهيز ملف النسخة الاحتياطية. اختر Google Drive من قائمة المشاركة، أو احفظه في «الملفات».",
+ "Manual backup: choose Google Drive from the share menu, or choose “Save to Files”.":"النسخ اليدوي: اختر Google Drive بعد فتح قائمة المشاركة، أو اختر «حفظ في الملفات».",
+ "Base salary":"الراتب الأساسي",
+ "Advances":"السلف",
+ "Advance":"السلفة",
+ "Payroll record":"قيد",
+ "Number of records":"عدد القيود",
+ "Net pay":"المجموع بعد الخصم",
+ "Net pay (AED)":"المجموع بعد الخصم (درهم)",
+ "Net pay after advances and absence deductions":"المجموع بعد خصم السلف والغياب",
+ "Amount received":"المستلم",
+ "Amount received:":"المستلم:",
+ "Outstanding balance":"المتبقي غير المستلم",
+ "Outstanding balance (AED)":"المتبقي غير المستلم (درهم)",
+ "Not received":"لم يُستلم",
+ "Payment delivery receipt":"إثبات تسليم مبلغ"
+});
 EN_AR["Data Entry"]="إدخال";EN_AR["Not received"]="لم يُستلم";EN_AR["Payment delivery receipt"]="إثبات تسليم مبلغ";
 var PAT_AR=[[/^Employee statement · (.+)$/,"كشف حساب الموظف · $1"],[/^Employee statement: (.+)$/,"كشف حساب العامل: $1"],[/^Protect account (.+)$/,"حماية حساب $1"],
  [/^Filtered by search: (.+)$/,"مصفّى حسب البحث: $1"],
