@@ -2327,6 +2327,7 @@ var FLAG="salary_backup_reminder_pending_v1",SETTING="salary_backup_reminder_ena
 var enabled=localStorage.getItem(SETTING)!=="false",modal=null,saveButton=null,errorBox=null,backupFlow=false,sharePending=false,toastTimer=null;
 function tr(ar,en){return document.documentElement.lang==="en"?en:ar}
 function readState(raw){try{var x=JSON.parse(raw||"null");if(!x||typeof x!=="object")return "";delete x.cfg;return JSON.stringify(x)}catch(e){return ""}}
+function hasPayrollData(raw){try{var x=JSON.parse(raw||"null");return !!(x&&((Array.isArray(x.emps)&&x.emps.length)||(Array.isArray(x.rows)&&x.rows.length)))}catch(e){return false}}
 function showToast(){
  var t=document.getElementById("backupReminderToast");if(!t){t=document.createElement("div");t.id="backupReminderToast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t)}
  t.textContent=tr("تم الحفظ بنجاح","Backup saved successfully");t.hidden=false;
@@ -2367,7 +2368,7 @@ function trackChanges(){
   var result=original.apply(this,arguments);
   if(key==="salary_preview_v1"){
    var next=readState(value);
-   if(next&&last&&next!==last&&!backupFlow){localStorage.setItem(FLAG,"1");if(enabled)showModal()}
+   if(next&&next!==last&&hasPayrollData(value)&&!backupFlow){localStorage.setItem(FLAG,"1");if(enabled)showModal()}
    if(next)last=next;
   }
   return result;
