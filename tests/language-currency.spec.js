@@ -10,8 +10,9 @@ async function openFreshApp(page) {
 
 async function openLanguageSettings(page) {
   await page.locator('nav button[data-t="3"]').click();
-  await page.locator('#langFontToggle').click();
-  await expect(page.locator('#langFontPanel')).toBeVisible();
+  const panel = page.locator('#langFontPanel');
+  if (await panel.isHidden()) await page.locator('#langFontToggle').click();
+  await expect(panel).toBeVisible();
 }
 
 test('switching to English translates main navigation and archive headings, then Arabic restores RTL', async ({ page }) => {
