@@ -29,6 +29,7 @@ async function openEmployeeDetails(page, name) {
 }
 
 test('QR generation encrypts worker data and produces a PNG download', async ({ page }) => {
+  await openFreshApp(page);
   const name = await addPayroll(page);
   const employee = await openEmployeeDetails(page, name);
   await employee.locator('.qr-actions button').filter({ hasText: 'QR العامل' }).click();
@@ -48,6 +49,7 @@ test('QR generation encrypts worker data and produces a PNG download', async ({ 
 });
 
 test('worker PDF generation stores a readable statement in PDF history', async ({ page }) => {
+  await openFreshApp(page);
   const name = await addPayroll(page);
   const employee = await openEmployeeDetails(page, name);
   await employee.locator('.qr-actions button').filter({ hasText: 'كشوف PDF' }).click();
@@ -61,6 +63,7 @@ test('worker PDF generation stores a readable statement in PDF history', async (
 });
 
 test('Excel archive export previews both worksheets and downloads an XLSX file', async ({ page }) => {
+  await openFreshApp(page);
   await addPayroll(page);
   await page.locator('nav button[data-t="1"]').click();
   await page.locator('#xl').click();
@@ -76,6 +79,7 @@ test('Excel archive export previews both worksheets and downloads an XLSX file',
 });
 
 test('archive PDF export creates a valid PDF download', async ({ page }) => {
+  await openFreshApp(page);
   await addPayroll(page);
   await page.locator('nav button[data-t="1"]').click();
   const popupPromise = page.waitForEvent('popup').catch(() => null);
@@ -92,6 +96,7 @@ test('archive PDF export creates a valid PDF download', async ({ page }) => {
 });
 
 test('manual backup produces a JSON file containing app state and PDF records', async ({ page }) => {
+  await openFreshApp(page);
   await addPayroll(page);
   await page.locator('nav button[data-t="3"]').click();
   const backup = page.locator('#backupCard');
@@ -103,6 +108,7 @@ test('manual backup produces a JSON file containing app state and PDF records', 
 });
 
 test('restore rejects an invalid backup file without replacing current app data', async ({ page }) => {
+  await openFreshApp(page);
   const name = await addPayroll(page, 'بيانات يجب الحفاظ عليها');
   await page.locator('nav button[data-t="3"]').click();
   const backup = page.locator('#backupCard');
