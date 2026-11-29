@@ -1210,6 +1210,18 @@ var PAT_AR=[[/^Employee statement · (.+)$/,"كشف حساب الموظف · $1"
  [/^Added to the existing name: (.+) ✓$/,"تمت الإضافة على نفس الاسم: $1 ✓"],
  [/^([\d,.-]+) AED$/,"$1 درهم"]
 ];
+PAT_AR.push(
+[/^Employee statement: (.+)$/,"كشف حساب العامل: $1"],
+[/^Employee statement · (.+)$/,"كشف حساب الموظف · $1"],
+[/^Protect account (.+)$/,"حماية حساب $1"],
+[/^Amount delivered: ([\d,.-]+) AED$/,"تم تسليم المبلغ $1 درهم"],
+[/^Partial payment received: (.+)$/,"تم استلام جزء: $1"],
+[/^Delete employee (.+)$/,"حذف الموظف $1"],
+[/^Company: (.+)$/,"الشركة: $1"],
+[/^([\d,.-]+) AED \| Advance: (.+)$/,"$1 درهم | السلفة: $2"],
+[/^([\d,.-]+) AED \| Calculated net: (.+)$/,"$1 درهم | الصافي المحتسب: $2"],
+[/^([\d,.-]+) AED$/,"$1 درهم"]
+);
 PAT.push(
  [/^كشف بتاريخ (.+)$/,"Statement dated $1"],
  [/^(.+) يوم$/,"$1 day(s)"],
@@ -1776,18 +1788,7 @@ function showWorker(name){
   ["المتبقي",g.pend+" درهم"],
   ["عدد القيود",g.count]
  ]
-PAT_AR.push(
-[/^Employee statement: (.+)$/,"كشف حساب العامل: $1"],
-[/^Employee statement · (.+)$/,"كشف حساب الموظف · $1"],
-[/^Protect account (.+)$/,"حماية حساب $1"],
-[/^Amount delivered: ([\d,.-]+) AED$/,"تم تسليم المبلغ $1 درهم"],
-[/^Partial payment received: (.+)$/,"تم استلام جزء: $1"],
-[/^Delete employee (.+)$/,"حذف الموظف $1"],
-[/^Company: (.+)$/,"الشركة: $1"],
-[/^([\d,.-]+) AED \| Advance: (.+)$/,"$1 درهم | السلفة: $2"],
-[/^([\d,.-]+) AED \| Calculated net: (.+)$/,"$1 درهم | الصافي المحتسب: $2"],
-[/^([\d,.-]+) AED$/,"$1 درهم"]
-);;
+;
  var html='<div class="qr-note">كشف حساب الموظف · '+today()+'</div>'+
  '<div style="background:#eff7f5;border:1px solid #d8e9e5;border-radius:14px;padding:12px;margin:10px 0 14px;text-align:center"><div style="font-size:12px;color:#64748b">اسم الموظف</div><div style="font-size:20px;font-weight:700;color:#0f766e;margin-top:4px"><span data-no-translate="true">'+escQ(name)+'</span></div><div style="font-size:12px;color:#64748b;margin-top:4px">الشركة: <span data-no-translate="true">'+escQ(S.co||"—")+'</span></div></div>'+
  '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0">'+
