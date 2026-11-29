@@ -87,10 +87,9 @@ test('archive PDF export produces a valid PDF when Chromium handles the blob as 
   // In headless Chromium, navigating a popup to a PDF blob is surfaced as a
   // download rather than a PDF-viewer navigation. Observe both outcomes.
   const popupPromise = page.waitForEvent('popup');
-  const downloadPromise = page.waitForEvent('download', { timeout: 60000 });
   await page.locator('#pd').click();
-
-  const [popup, download] = await Promise.all([popupPromise, downloadPromise]);
+  const popup = await popupPromise;
+  const download = await popup.waitForEvent('download', { timeout: 60000 });
   await expect(page.locator('#xmsg')).toContainText('تم تجهيز معاينة PDF', { timeout: 60000 });
   expect(popup).toBeTruthy();
   expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
