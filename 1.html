@@ -2471,5 +2471,29 @@ if(button)button.addEventListener("click",open);
 #headerBackupLink,
 #headerBackupLink span:not(.backup-delay-dot){color:#dc2626!important}
 </style>
+
+<!-- تنسيق نقطة النسخة الاحتياطية وكلمتها على خلفية شريط الرأس دون إطار -->
+<style id="backup-header-dot-only-style">
+#headerBackupLink{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  color:#dc2626!important;
+}
+#headerBackupLink .backup-delay-dot{
+  width:6px!important;
+  height:6px!important;
+  min-width:6px!important;
+  flex:0 0 6px!important;
+  border-radius:50%!important;
+  background:#dc2626!important;
+}
+#headerBackupLink span:not(.backup-delay-dot){
+  color:#dc2626!important;
+}
+</style>
 </body>
 </html>
