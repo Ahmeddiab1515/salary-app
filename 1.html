@@ -1983,7 +1983,7 @@ applyCurrencyText(document.body);
     var count=document.getElementById("employeesCount"),total=document.getElementById("employeesTotal"),dues=document.getElementById("employeesDues");
     if(count)count.textContent=S.emps.length+" موظف";
     if(total)total.textContent=S.emps.length.toLocaleString("en-US");
-    if(dues)dues.textContent=(Number(tot.net)||0).toLocaleString("en-US")+" درهم";
+    if(dues)dues.textContent=(Number(tot.net)||0).toLocaleString("en-US")+" "+(window.salaryCurrencySymbol?window.salaryCurrencySymbol():"د.إ");
   }
   function filterEmployees(){
     var field=document.getElementById("employeesSearch"),q=field?String(field.value||"").trim().toLowerCase():"";
